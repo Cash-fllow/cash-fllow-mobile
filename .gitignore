@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+.expo/
+android/
+ios/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Tooling
+*.log
+.DS_Store
+coverage/
+.vscode/
+.idea/
