@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  docs-and-manifest:
+    name: Docs and manifest checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required files
+        run: |
+          set -euo pipefail
+          for f in README.md CONTRIBUTING.md DEVELOPMENT_CYCLE.md LICENSE; do
+            if [ ! -f "$f" ]; then
+              echo "Missing required file: $f"
+              exit 1
+            fi
+          done
+          echo "Required files present."
+
+      - name: Validate repository metadata
+        run: |
+          set -euo pipefail
+          test -f README.md
+          test -f LICENSE
+          grep -q "cash-fllow Mobile" README.md
+          echo "Manifest checks passed."
+EOF 2>&1 | sed -n '1,2p'
