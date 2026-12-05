@@ -1,0 +1,38 @@
+{
+  "name": "cash-fllow-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React Native (Expo) mobile client for the cash-fllow peer-to-peer marketplace",
+  "author": "gbengaeben",
+  "license": "MIT",
+  "homepage": "https://github.com/Cash-fllow/cash-fllow-mobile",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check": "npm run typecheck && npm run test && npm run check:secrets"
+  },
+  "dependencies": {
+    "expo": "~58.1.1",
+    "expo-secure-store": "~58.0.3",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-web": "~0.21.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

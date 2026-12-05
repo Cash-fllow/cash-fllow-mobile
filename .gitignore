@@ -6,14 +6,24 @@ node_modules/
 # Build output
 dist/
 build/
+web-build/
 .expo/
 android/
 ios/
+expo-env.d.ts
 
 # Local configuration
 .env
 .env.*
 !.env.example
+
+# Native signing material
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
 
 # Tooling
 *.log
